@@ -60,3 +60,4 @@ footer a { color: var(--muted); text-decoration: none; }
   dl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 480px) { nav .wide { display: none; } }

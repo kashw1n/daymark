@@ -1,8 +1,8 @@
 # Daymark
 
-An offline calendar for macOS that keeps your month, deadlines and notes in one place, with NSW public holidays built in. No account, no analytics, no network requests.
+A macOS and web app that keeps your month, deadlines and notes in one place, with NSW public holidays built in. No account and no analytics, and your data stays on your device.
 
-**Website:** <https://kashw1n.github.io/daymark/> · **Download:** [latest release](https://github.com/kashw1n/daymark/releases/latest)
+**Website:** <https://kashw1n.github.io/daymark/> · **Web app:** <https://kashw1n.github.io/daymark/app/> · **Download:** [latest release](https://github.com/kashw1n/daymark/releases/latest)
 
 ![Daymark showing a month with events, deadlines, holidays and notes](Previews/MacBook.png)
 
@@ -15,6 +15,10 @@ Requires macOS 13 or later. The release runs on Apple silicon and Intel Macs, bu
 1. Download the `.dmg` from the [latest release](https://github.com/kashw1n/daymark/releases/latest), open it, and drag **Daymark** to **Applications**.
 2. Open Daymark. macOS blocks the first launch because the app is ad-hoc signed, not notarized by Apple.
 3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+
+## Use it in a browser
+
+The [web app](https://kashw1n.github.io/daymark/app/) has the same calendar and works on phones. Entries are saved in that browser only. They aren't shared with the Mac app or other devices, and clearing your browsing data deletes them. Browsers reserve **⌘N**, so press **N** for a new item.
 
 ## Appearance
 
@@ -69,10 +73,11 @@ The Swift window in `Native/` hosts the plain HTML, CSS and JavaScript in `Web/`
 |---|---|
 | `npm test` | Calendar math and holiday dates. Needs only Node.js |
 | `npm run test:native` | The Mac app saves and restores data, using an isolated calendar file |
-| `npm run test:ui` | Workflows and monthly notes in Chromium |
+| `npm run test:ui` | Workflows, monthly notes and the website in Chromium |
 | `npm run previews` | Writes fresh screenshots to `.build/` |
+| `npm run site` | Assembles the website in `.build/site/` |
 
-The last two use Playwright. Run `npm install` and `npx playwright install chromium` first.
+The UI tests and previews use Playwright. Run `npm install` and `npx playwright install chromium` first.
 
 ## Release
 
@@ -80,7 +85,7 @@ The last two use Playwright. Run `npm install` and `npx playwright install chrom
 2. Run the tests, then `./build.sh --dmg`.
 3. Create a GitHub release tagged `v<version>` and attach the `.dmg`.
 
-The website is served from `docs/` by GitHub Pages.
+Every push to `main` deploys the website: `docs/` is the landing page and `Web/` becomes the web app at `/app/`.
 
 ## License
 

@@ -58,6 +58,26 @@ function save() {
     storageError('Changes could not be saved. Check available storage.');
   }
 }
+// The website serves this folder at /app/, one level below the download page.
+$('getApp').hidden=native || !location.protocol.startsWith('http');
+// Each browser tab saves the whole calendar, so adopt changes made in other tabs.
+if(!native) window.addEventListener('storage',e=>{
+  if(readFailed || (e.key!==null && e.key!==storageKey)) return;
+  let next;
+  try { next=JSON.parse(localStorage.getItem(storageKey) || 'null') || blank(); } catch { return; }
+  if(!Array.isArray(next.items) || !next.notes) return;
+  if(editing) {
+    const before=JSON.stringify(editing);
+    editing=next.items.find(i=>JSON.stringify(i)===before)||null;
+    // It was changed or deleted elsewhere. Saving keeps this version as a new item.
+    if(!editing) $('remove').hidden=true;
+  }
+  data=next;
+  activeMonth=null;
+  render();
+  if($('browse').open) showResults();
+  if($('bigNote').open) paperEditor.load(data.notes[activeMonth]||'',data.noteStrikes?.[activeMonth]);
+});
 const pretty=(d, options)=>d.toLocaleDateString('en-AU',options);
 const monthName = d=>pretty(d,{month:'long'});
 const shortDay = d=>pretty(d,{day:'numeric',month:'short'});
@@ -410,6 +430,7 @@ document.onkeydown=e=>{
   else if(e.target.matches('input,textarea')||cmd||e.altKey)return;
   else if(k==='arrowleft')move(-1);
   else if(k==='arrowright')move(1);
+  else if(k==='n'&&!wall)editor(); // Browsers reserve Command-N.
   else if(k==='t')select(C.parse(now));
   else if(k==='w')setView(true);
   else if(k==='m')setView(false);

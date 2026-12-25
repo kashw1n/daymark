@@ -325,3 +325,40 @@ label input,label textarea {font-size:1rem;color:var(--ink)}
   .holidayName {margin-inline:.18em;letter-spacing:-.025em}
   .off {padding:0 .4em}
 }
+
+#getApp {color:var(--muted);font-size:.94rem;margin-right:.8em;white-space:nowrap}
+#getApp:hover {color:var(--ink)}
+@media (max-width:860px) {#getApp {display:none}}
+
+/* Phones, in the browser version only. The Mac window is never this narrow.
+   Days show dots; tapping a day lists its items below the month. */
+@media (max-width:679px) {
+  body {min-width:0;height:auto;min-height:100vh}
+  header {padding:0 12px;height:58px}
+  .brand {font-size:1.15rem}
+  .rule,#wall {display:none}
+  .switch button {padding:0 .7em}
+  #add {font-size:0;gap:0;min-width:2.5rem;min-height:2.5rem;padding:0}
+  #add .icon {width:1.3rem;height:1.3rem}
+  .banner {height:136px}
+  .heading {padding-left:14px}
+  h1 {font-size:2.4rem}
+  main {display:block}
+  #grid {grid-template-rows:2.4em repeat(var(--rows),62px)}
+  #grid.weekly {grid-template-rows:2.4em 92px}
+  .weekday {padding:0;text-align:center;font-size:.7rem;letter-spacing:.04em}
+  .day {padding:4px 2px;align-items:center}
+  .dayHead,.holiday .dayHead {justify-content:center;margin-bottom:2px}
+  .day .dayHead button,.day .off,.day .holidayName {display:none}
+  .number {font-size:16px}
+  .entries,.weekly .entries {display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:3px;flex:none;max-height:15px;overflow:hidden;pointer-events:none}
+  .chip,.weekly .chip {width:6px;height:6px;min-height:0;min-width:0;padding:0;margin:0;border-radius:50%;background:var(--fg)}
+  .chip > * {display:none}
+  aside {display:block;overflow:visible}
+  aside section,aside section + section {border-left:0;padding:18px 16px}
+  aside section + section {border-top:1px solid var(--line)}
+  #notes {min-height:300px}
+  #pad {min-height:220px}
+  textarea,input,.noteEditor {font-size:16px}
+  dialog {width:calc(100vw - 24px)!important;max-width:none;padding:1.2rem}
+}

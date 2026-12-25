@@ -3,11 +3,12 @@
   "version": "1.1.0",
   "private": true,
   "license": "MIT",
-  "description": "An offline calendar for macOS with a monthly notepad and NSW public holidays",
+  "description": "A private calendar for macOS and the web with monthly notes and NSW public holidays",
   "scripts": {
     "test": "node --test Tests/calendar.test.cjs",
-    "test:ui": "node Tests/workflows.cjs && node Tests/notes.cjs",
+    "test:ui": "node Tests/workflows.cjs && node Tests/notes.cjs && node Tests/web.cjs",
     "test:native": "Tests/native.sh",
+    "site": "rm -rf .build/site && mkdir -p .build && cp -R docs .build/site && cp -R Web .build/site/app",
     "previews": "node Tests/preview.cjs"
   },
   "devDependencies": {

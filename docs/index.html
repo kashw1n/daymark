@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Daymark: an offline calendar for your Mac</title>
-  <meta name="description" content="See your month, deadlines and notes in one place. Daymark is a free, offline Mac calendar with NSW public holidays built in." />
-  <meta property="og:title" content="Daymark: an offline calendar for your Mac" />
+  <title>Daymark: a private calendar for macOS and the web</title>
+  <meta name="description" content="See your month, deadlines and notes in one place. Daymark is a free macOS and web app that keeps your calendar on your device, with NSW public holidays built in." />
+  <meta property="og:title" content="Daymark: a private calendar for macOS and the web" />
   <meta property="og:description" content="Your month, deadlines and notes in one place, with NSW public holidays built in." />
   <meta property="og:image" content="https://kashw1n.github.io/daymark/assets/light.png" />
   <meta property="og:url" content="https://kashw1n.github.io/daymark/" />
@@ -20,7 +20,8 @@
   <header>
     <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34" />Daymark</a>
     <nav>
-      <a href="#features">Features</a>
+      <a href="app/">Web app</a>
+      <a class="wide" href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="https://github.com/kashw1n/daymark">GitHub</a>
     </nav>
@@ -29,12 +30,12 @@
   <main id="top">
     <section class="hero">
       <h1>Your whole month, on one page.</h1>
-      <p class="lede">Daymark is a calendar for your Mac that keeps events, deadlines and notes together. It works offline, needs no account, and knows the NSW public holidays.</p>
+      <p class="lede">Daymark is a macOS and web app that keeps events, deadlines and notes together. There's no account, your data stays on your device, and NSW public holidays are already in.</p>
       <p class="actions">
         <a class="button" href="https://github.com/kashw1n/daymark/releases/latest/download/Daymark_1.1_universal.dmg">Download for macOS</a>
-        <a href="https://github.com/kashw1n/daymark">View source</a>
+        <a href="app/">Use it in your browser</a>
       </p>
-      <p class="fine">Free. macOS 13 or later, Apple silicon and Intel.</p>
+      <p class="fine">Free. The Mac app needs macOS 13 or later, on Apple silicon or Intel. The web app works in your browser, on phones too.</p>
       <picture>
         <source srcset="assets/dark.png" media="(prefers-color-scheme: dark)" />
         <img class="shot" src="assets/light.png" width="1440" height="900" alt="Daymark showing December 2026: a month grid with events, deadlines and public holidays, beside today's items, upcoming items and monthly notes." />
@@ -69,10 +70,11 @@
     </section>
 
     <section class="plain">
-      <h2>Your calendar stays on your Mac</h2>
-      <p>Everything is saved in one JSON file that you can copy and back up. Daymark makes no network requests. That also means it doesn't sync, connect to Google or Apple Calendar, or send reminders.</p>
+      <h2>Your calendar stays on your device</h2>
+      <p>What you write is never uploaded, in either version. That also means Daymark doesn't sync, connect to Google or Apple Calendar, or send reminders.</p>
+      <p>The Mac app works offline and saves one file that you can copy and back up. The <a href="app/">web app</a> saves inside your browser, so its calendar is separate, and clearing your browsing data deletes it. For a calendar you want to keep, use the Mac app.</p>
       <dl>
-        <div><dt><kbd>⌘N</kbd></dt><dd>New item</dd></div>
+        <div><dt><kbd>⌘N</kbd></dt><dd>New item (<kbd>N</kbd> on the web)</dd></div>
         <div><dt><kbd>⌘F</kbd></dt><dd>Search</dd></div>
         <div><dt><kbd>T</kbd></dt><dd>Go to today</dd></div>
         <div><dt><kbd>M</kbd> <kbd>W</kbd></dt><dd>Month or week</dd></div>
