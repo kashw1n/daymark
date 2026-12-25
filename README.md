@@ -81,3 +81,7 @@ The last two use Playwright. Run `npm install` and `npx playwright install chrom
 3. Create a GitHub release tagged `v<version>` and attach the `.dmg`.
 
 The website is served from `docs/` by GitHub Pages.
+
+## License
+
+[MIT](LICENSE)
