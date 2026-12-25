@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daymark: an offline calendar for your Mac</title>
+  <meta name="description" content="See your month, deadlines and notes in one place. Daymark is a free, offline Mac calendar with NSW public holidays built in." />
+  <meta property="og:title" content="Daymark: an offline calendar for your Mac" />
+  <meta property="og:description" content="Your month, deadlines and notes in one place, with NSW public holidays built in." />
+  <meta property="og:image" content="https://kashw1n.github.io/daymark/assets/light.png" />
+  <meta property="og:url" content="https://kashw1n.github.io/daymark/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34" />Daymark</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/kashw1n/daymark">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Your whole month, on one page.</h1>
+      <p class="lede">Daymark is a calendar for your Mac that keeps events, deadlines and notes together. It works offline, needs no account, and knows the NSW public holidays.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/kashw1n/daymark/releases/latest/download/Daymark_1.1_universal.dmg">Download for macOS</a>
+        <a href="https://github.com/kashw1n/daymark">View source</a>
+      </p>
+      <p class="fine">Free. macOS 13 or later, Apple silicon and Intel.</p>
+      <picture>
+        <source srcset="assets/dark.png" media="(prefers-color-scheme: dark)" />
+        <img class="shot" src="assets/light.png" width="1440" height="900" alt="Daymark showing December 2026: a month grid with events, deadlines and public holidays, beside today's items, upcoming items and monthly notes." />
+      </picture>
+    </section>
+
+    <section id="features" class="row">
+      <div>
+        <h2>A notepad for every month</h2>
+        <p>Some things belong to the month, not to a day. Write them on the lined pad, drag lines into order, and cross them off when they're done.</p>
+      </div>
+      <img class="shot" src="assets/notes.png" width="680" height="622" loading="lazy" alt="The expanded monthly notepad with a line being dragged to a new position." />
+    </section>
+
+    <section class="row">
+      <div>
+        <h2>NSW public holidays, already there</h2>
+        <p>Days off are marked in lavender, including the additional Anzac Day holidays in 2026 and 2027. Open the year list to plan ahead and jump to any date.</p>
+      </div>
+      <img class="shot tall" src="assets/holidays.png" width="620" height="800" loading="lazy" alt="The list of NSW public holidays for 2026 open over the calendar." />
+    </section>
+
+    <section class="row">
+      <div>
+        <h2>Made to be left on screen</h2>
+        <p>Daymark fills a laptop, a desktop monitor or one turned on its side. Display mode hides your notes and side panel, so you can put the calendar on a shared screen. Event and deadline titles stay visible.</p>
+      </div>
+      <picture>
+        <source srcset="assets/portrait-dark.png" media="(prefers-color-scheme: dark)" />
+        <img class="shot tall" src="assets/portrait.png" width="1080" height="1920" loading="lazy" alt="Daymark filling a portrait monitor, with the day, upcoming items and notes below the month." />
+      </picture>
+    </section>
+
+    <section class="plain">
+      <h2>Your calendar stays on your Mac</h2>
+      <p>Everything is saved in one JSON file that you can copy and back up. Daymark makes no network requests. That also means it doesn't sync, connect to Google or Apple Calendar, or send reminders.</p>
+      <dl>
+        <div><dt><kbd>⌘N</kbd></dt><dd>New item</dd></div>
+        <div><dt><kbd>⌘F</kbd></dt><dd>Search</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Go to today</dd></div>
+        <div><dt><kbd>M</kbd> <kbd>W</kbd></dt><dd>Month or week</dd></div>
+        <div><dt><kbd>⌘⇧D</kbd></dt><dd>Display mode</dd></div>
+        <div><dt><kbd>⌘⇧X</kbd></dt><dd>Cross off a note</dd></div>
+      </dl>
+    </section>
+
+    <section id="install" class="plain">
+      <h2>Install</h2>
+      <ol>
+        <li>Download <a href="https://github.com/kashw1n/daymark/releases/latest">the latest release</a>, open it, and drag <b>Daymark</b> to <b>Applications</b>.</li>
+        <li>Open Daymark. macOS will block it the first time because the app isn't notarized by Apple.</li>
+        <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b>.</li>
+      </ol>
+      <p>You can also <a href="https://github.com/kashw1n/daymark#build-from-source">build it from source</a> with Apple's command line tools.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/kashw1n/daymark">Source on GitHub</a>
+    <a href="https://github.com/kashw1n/daymark/issues">Report an issue</a>
+    <a href="https://kashw1n.com/projects">More projects</a>
+  </footer>
+</body>
+</html>

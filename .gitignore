@@ -1,0 +1,5 @@
+.build/
+.DS_Store
+node_modules/
+# No trailing slash: after --install this is a symlink, not a folder.
+Daymark.app

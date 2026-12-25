@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Daymark</title>
+<script src="appearance.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="landscape.js"></script>
+<script defer src="calendar.js"></script>
+<script defer src="holidays.js"></script>
+<script defer src="notes.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 36" width="36" height="33" fill="currentColor" aria-hidden="true"><path d="M2 21a18 18 0 1 1 36 0Z"/><rect y="23.5" width="40" height="3.3" rx="1.65"/><rect x="5" y="29" width="30" height="3.3" rx="1.65"/></svg>Daymark</div>
+  <div class="spacer"></div>
+  <div class="switch" id="views"><button id="month">Month</button><button id="week">Week</button></div>
+  <span class="rule"></span>
+  <button data-icon="search" id="find" title="Search (⌘F)"></button>
+  <label class="appearance" title="Appearance">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+    <select id="appearance" aria-label="Appearance">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="system">System</option>
+    </select>
+  </label>
+  <button data-icon="screen" id="wall" title="Display mode (⌘⇧D)"></button>
+  <button class="primary" id="add" data-icon="plus">New item</button>
+</header>
+<section class="banner">
+  <canvas id="landscape" aria-hidden="true"></canvas>
+  <div class="heading">
+    <h1 id="period"></h1>
+    <nav>
+      <button id="prev" data-icon="left" title="Previous (←)"></button>
+      <button id="today">Today</button>
+      <button id="next" data-icon="right" title="Next (→)"></button>
+      <button id="holidays" data-icon="holiday" title="View NSW public holidays for the year">NSW holidays</button>
+    </nav>
+  </div>
+  <button id="exit" data-icon="collapse">Exit display</button>
+</section>
+<main>
+  <section id="grid" aria-label="Calendar"></section>
+  <aside>
+    <section id="agenda">
+      <div class="line"><h2 id="dayTitle"></h2><button id="dayAdd" data-icon="plus" title="Add to this day"></button></div>
+      <div class="items" id="dayList"></div>
+    </section>
+    <section id="upcoming">
+      <div class="line"><h2>Upcoming</h2><button id="all">See all</button></div>
+      <div class="items" id="future"></div>
+    </section>
+    <section id="notes">
+      <div class="line noteHeading">
+        <h2><span id="noteTitle"></span> notes</h2>
+        <div class="noteTools">
+          <button data-strike data-icon="strike" title="Toggle strikethrough (⌘⇧X)" aria-keyshortcuts="Meta+Shift+X" aria-pressed="false"></button>
+          <button data-move="-1" data-icon="up" title="Move line up (⌥↑)" aria-keyshortcuts="Alt+ArrowUp"></button>
+          <button data-move="1" data-icon="down" title="Move line down (⌥↓)" aria-keyshortcuts="Alt+ArrowDown"></button>
+          <button id="expand" data-icon="expand" title="Expand monthly notes"></button>
+        </div>
+      </div>
+      <div class="noteEditor"><textarea spellcheck="true" id="pad" placeholder="Write a note…" aria-label="Monthly notes"></textarea></div>
+    </section>
+  </aside>
+</main>
+<dialog id="editor">
+  <form id="editForm">
+    <div class="line"><h2 id="editTitle">New item</h2><button type="button" data-close data-icon="close" title="Close"></button></div>
+    <div class="kinds" id="kinds">
+      <button type="button" data-kind="event" data-icon="event">Event</button>
+      <button type="button" data-kind="deadline" data-icon="deadline">Deadline</button>
+      <button type="button" data-kind="note" data-icon="note">Note</button>
+    </div>
+    <input id="title" aria-label="Title" placeholder="Add a title" maxlength="180" required autofocus>
+    <div class="dateRow"><label>Date<input type="date" id="date" required min="1001-01-01" max="9998-12-31"></label><label id="timeLabel">Time (optional)<input type="time" id="time"></label></div>
+    <div id="holidayHint" role="status" hidden></div>
+    <label>Details<textarea id="details" rows="4" placeholder="Add details…"></textarea></label>
+    <div class="actions"><button type="button" id="remove" data-icon="trash">Delete</button><span class="spacer"></span><button type="button" data-close>Cancel</button><button class="primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+<dialog id="holidayCalendar" aria-labelledby="holidayHeading">
+  <div class="line"><h2 id="holidayHeading">NSW public holidays</h2><button data-close data-icon="close" title="Close"></button></div>
+  <div class="line yearPicker">
+    <button id="prevYear" data-icon="left" title="Previous year"></button>
+    <strong id="holidayYear" aria-live="polite"></strong>
+    <button id="nextYear" data-icon="right" title="Next year"></button>
+  </div>
+  <div id="holidayDates"></div>
+  <p id="holidayFootnote"></p>
+</dialog>
+<dialog id="browse">
+  <div class="line"><h2 id="browseTitle"></h2><button data-close data-icon="close" title="Close"></button></div>
+  <input id="query" type="search" aria-label="Search" placeholder="Search events, deadlines and notes…" autofocus>
+  <div id="results"></div>
+</dialog>
+<dialog id="bigNote">
+  <div class="line noteHeading">
+    <h2 id="bigTitle"></h2>
+    <div class="noteTools">
+      <button data-strike data-icon="strike" title="Toggle strikethrough (⌘⇧X)" aria-keyshortcuts="Meta+Shift+X" aria-pressed="false"></button>
+      <button data-move="-1" data-icon="up" title="Move line up (⌥↑)" aria-keyshortcuts="Alt+ArrowUp"></button>
+      <button data-move="1" data-icon="down" title="Move line down (⌥↓)" aria-keyshortcuts="Alt+ArrowDown"></button>
+      <button data-close data-icon="close" title="Close"></button>
+    </div>
+  </div>
+  <div class="noteEditor"><textarea id="paper" placeholder="Write a note…" aria-label="Monthly notes" autofocus></textarea></div>
+  <div class="actions"><small>Drag the dots or press ⌥↑ / ⌥↓ to move lines.</small><button data-close class="primary">Done</button></div>
+</dialog>
+<div id="toast" hidden role="status"><span></span><button id="undo">Undo</button></div>
+<div id="error" role="alert" hidden></div>
+</body>
+</html>
